@@ -79,3 +79,45 @@ for prim in stage.Traverse():
             print 'full path', path.resolvedPath
 ```
 
+### Payloads
+Get info about payloads on a prim
+
+API access to payloads seems incomplete. You can author them, but not read them. The docs have this delightful nugget:
+```
+There is currently no facility for listing the currently authored payloads on a prim...
+the problem is somewhat ill-defined, and requires some thought.
+```
+okay, then.
+
+```
+from pxr import Usd, Sdf, Ar
+
+usdfile = '/path/to/usdfile.usd'
+stage = Usd.Stage.Open(usdfile)
+
+for prim in stage.Traverse():
+    print(prim.GetPath())
+    
+    if prim.HasPayload():
+        print 'payloads'.center(40, '-')
+        # this is apparently hacky, but it works, yah?
+        # https://groups.google.com/d/msg/usd-interest/s4AM0v60uBI/q-okjU2RCAAJ
+        payloads = prim.GetMetadata("payload")
+        # so there's lots of lists
+        for x in dir(payloads):
+            if x.endswith('Items'):
+                print x, getattr(payloads, x)
+        
+        for payload in payloads.appendedItems:
+            pathToResolve = payload.assetPath
+            print 'assetPath:', pathToResolve
+            primSpec = prim.GetPrimStack()[0]
+            # get the layer from the prim
+            anchorPath = primSpec.layer.identifier
+            
+            with Ar.ResolverContextBinder(stage.GetPathResolverContext()):
+                resolver = Ar.GetResolver()
+                # relative to layer path?
+                pathToResolve = resolver.AnchorRelativePath(anchorPath, pathToResolve)
+                print 'pathToResolve', pathToResolve
+```
