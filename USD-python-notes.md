@@ -9,7 +9,7 @@ or preferably only ever deal with forward slashes.
 
 ### Looping over prims
 Simple one - Open a usd file, loop over all the prims, print the prim path
-`
+```
 from pxr import Usd
 
 usdfile = '/path/to/usdfile.usd'
@@ -17,5 +17,5 @@ stage = Usd.Stage.Open(usdfile)
 
 for prim in stage.Traverse():
     print(prim.GetPath())
-`
+```
 
