@@ -54,4 +54,28 @@ for prim in stage.Traverse():
 
 ```
 
+### Clips
+Get info about clips on a prim
+```
+from pxr import Usd, Sdf, Ar
+
+usdfile = '/path/to/usdfile.usd'
+stage = Usd.Stage.Open(usdfile)
+
+for prim in stage.Traverse():
+    print(prim.GetPath())
+
+    # gotta get a clip on each prim and then test it for paths?
+    # this is weird, but then this is USD
+    clips = Usd.ClipsAPI(prim)
+    if clips.GetClipAssetPaths():
+        print 'CLIPS'.center(30, '-')
+        # dict of clip info. full of everything
+        # key is the clip *name*
+        print clips.GetClips()
+        # this is a good one - resolved asset paths too
+        for path in clips.GetClipAssetPaths():
+            print 'relative path', path
+            print 'full path', path.resolvedPath
+```
 
