@@ -7,6 +7,8 @@ Backslashes in file paths are the devil's work. Make sure any incoming file path
 
 or preferably only ever deal with forward slashes.
 
+`usdpath = 'c:/path/to/my/usdfile.usda'`
+
 ### Looping over prims
 Simple one - Open a usd file, loop over all the prims, print the prim path
 ```
