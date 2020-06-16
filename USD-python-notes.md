@@ -80,6 +80,8 @@ for prim in stage.Traverse():
             print 'relative path', path
             print 'full path', path.resolvedPath
 ```
+which is all very nice, expect that this ```layer = clips.GetClipManifestAssetPath().resolvedPath``` reports back the incorrect layer name. working on that.
+
 
 ### Payloads
 Get info about payloads on a prim
